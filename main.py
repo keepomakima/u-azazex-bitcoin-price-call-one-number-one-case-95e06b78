@@ -24,6 +24,19 @@ ENTRY = (
 )
 
 
+def write_entry(text: str) -> None:
+    """Write the entry text to /output/entry.txt (or $OUTPUT_DIR).
+
+    Creates the output directory if needed and writes exactly the given
+    bytes as UTF-8 with no trailing newline added.
+    """
+    out_dir = os.environ.get("OUTPUT_DIR", OUTPUT_DIR)
+    os.makedirs(out_dir, exist_ok=True)
+    entry_path = os.path.join(out_dir, ENTRY_FILENAME)
+    with open(entry_path, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
 def main() -> int:
     text = ENTRY
     if not (1 <= len(text) <= 280):
@@ -32,10 +45,7 @@ def main() -> int:
     if not text.strip():
         print("entry is blank", file=sys.stderr)
         return 1
-    out_dir = os.environ.get("OUTPUT_DIR", OUTPUT_DIR)
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, ENTRY_FILENAME), "w", encoding="utf-8") as f:
-        f.write(text)
+    write_entry(text)
     return 0
 
 
